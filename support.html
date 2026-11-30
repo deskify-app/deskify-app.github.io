@@ -10,8 +10,8 @@
 <title>Deskify 원격 지원</title>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="remote.min.css?v=e1f9e5f01f">
-<link rel="stylesheet" href="support.min.css?v=e0867e6789">
+<link rel="stylesheet" href="remote.min.css?v=ba6cdca2d7">
+<link rel="stylesheet" href="support.min.css?v=f133fb954f">
 <script>
   (function () {
     // Language: ?lang= from the apps (their UI language) for this visit, else #en, else the visitor's last choice,
@@ -126,10 +126,26 @@
     <button id="btnClipSend" class="btn sec" style="padding:6px 10px" hidden data-ko="내 클립보드 보내기" data-en="Send my clipboard" data-ja="自分のクリップボードを送信" data-zh="发送我的剪贴板">내 클립보드 보내기</button>
     <button id="btnFileSend" class="btn sec" style="padding:6px 10px" data-ko="파일 보내기" data-en="Send a file" data-ja="ファイルを送信" data-zh="发送文件">파일 보내기</button>
     <input id="fileIn" type="file" multiple hidden>
+    <button id="btnChat" class="btn sec" style="padding:6px 10px" hidden aria-pressed="false" data-ko="채팅" data-en="Chat" data-ja="チャット" data-zh="聊天">채팅</button>
     <button id="btnFull" class="btn sec" style="padding:6px 10px"><svg style="width:16px;height:16px"><use href="#i-full"/></svg></button>
     <button id="btnEnd" class="btn red" style="padding:6px 12px" data-ko="끝내기" data-en="End" data-ja="終了" data-zh="结束">끝내기</button>
   </div>
   <div class="stage" id="stage"><canvas id="screen" tabindex="0"></canvas></div>
+  <div id="inkTools" class="ink-tools" role="toolbar" hidden>
+    <button class="ink-tool" data-tool="pen" aria-pressed="true" data-tip-ko="펜" data-tip-en="Pen" data-tip-ja="ペン" data-tip-zh="画笔"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+    <button class="ink-tool" data-tool="a" aria-pressed="false" data-tip-ko="화살표" data-tip-en="Arrow" data-tip-ja="矢印" data-tip-zh="箭头"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9"/></svg></button>
+    <button class="ink-tool" data-tool="r" aria-pressed="false" data-tip-ko="네모" data-tip-en="Box" data-tip-ja="四角" data-tip-zh="方框"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button>
+    <button class="ink-tool" data-tool="o" aria-pressed="false" data-tip-ko="동그라미" data-tip-en="Circle" data-tip-ja="丸" data-tip-zh="圆圈"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6.5"/></svg></button>
+    <span class="ink-sep"></span>
+    <button class="ink-color" data-c="0" aria-pressed="true" style="--c:#ff4d4f" data-tip-ko="빨강" data-tip-en="Red" data-tip-ja="赤" data-tip-zh="红色"></button>
+    <button class="ink-color" data-c="1" aria-pressed="false" style="--c:#ffc53d" data-tip-ko="노랑" data-tip-en="Yellow" data-tip-ja="黄" data-tip-zh="黄色"></button>
+    <button class="ink-color" data-c="2" aria-pressed="false" style="--c:#4096ff" data-tip-ko="파랑" data-tip-en="Blue" data-tip-ja="青" data-tip-zh="蓝色"></button>
+    <button class="ink-color" data-c="3" aria-pressed="false" style="--c:#1f1f1f" data-tip-ko="검정" data-tip-en="Black" data-tip-ja="黒" data-tip-zh="黑色"></button>
+    <span class="ink-sep"></span>
+    <button id="inkKeep" class="ink-text" aria-pressed="false" data-ko="남겨 두기" data-en="Keep" data-ja="残す" data-zh="保留" data-tip-ko="켜면 그린 것이 지우기를 누를 때까지 남습니다" data-tip-en="When on, what you draw stays until you press Clear" data-tip-ja="オンにすると、描いたものは「消去」を押すまで残ります" data-tip-zh="开启后，绘制的内容会一直保留，直到点击“清除”">남겨 두기</button>
+    <button id="inkClear" class="ink-text" data-ko="지우기" data-en="Clear" data-ja="消去" data-zh="清除" data-tip-ko="그린 것을 모두 지웁니다" data-tip-en="Clear everything you drew" data-tip-ja="描いたものをすべて消します" data-tip-zh="清除所有绘制内容">지우기</button>
+  </div>
+  <div id="chatPanel" class="chat-panel" hidden></div>
   <div id="notice" class="notice" hidden></div>
   <div id="holdNote" class="notice" style="bottom:auto;top:64px" hidden data-ko="상대 PC에서 확인을 기다리는 중 · 그동안 마우스와 키보드는 전달되지 않습니다" data-en="Waiting for the other PC to confirm · your mouse and keys aren't passed on meanwhile" data-ja="相手の PC での確認を待機中 · その間マウスとキーボードの入力は送信されません" data-zh="正在等待对方电脑确认 · 在此期间鼠标和键盘操作不会传递">상대 PC에서 확인을 기다리는 중</div>
   <div id="xferBox" class="files" hidden>
@@ -144,6 +160,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script src="stream.min.js?v=5e2dad2e0e"></script>
-<script src="support.min.js?v=568a9263da"></script>
+<script src="ink.min.js?v=9dfa9a774c"></script>
+<script src="chat.min.js?v=b8e1deafd7"></script>
+<script src="support.min.js?v=b2076204f4"></script>
 </body>
 </html>
