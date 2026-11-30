@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="remote.min.css?v=5dd30981b6">
-<link rel="stylesheet" href="support.min.css?v=f133fb954f">
+<link rel="stylesheet" href="support.min.css?v=7a8d152c03">
 <script>
   (function () {
     // Language: ?lang= from the apps (their UI language) for this visit, else #en, else the visitor's last choice,
@@ -127,6 +127,11 @@
     <button id="btnFileSend" class="btn sec" style="padding:6px 10px" data-ko="파일 보내기" data-en="Send a file" data-ja="ファイルを送信" data-zh="发送文件">파일 보내기</button>
     <input id="fileIn" type="file" multiple hidden>
     <button id="btnChat" class="btn sec" style="padding:6px 10px" hidden aria-pressed="false" data-ko="채팅" data-en="Chat" data-ja="チャット" data-zh="聊天">채팅</button>
+    <select id="viewSel" class="btn sec" style="padding:6px 8px" data-tip-ko="보기 방식 · Ctrl+휠로 확대·축소, Ctrl+끌기로 옮기기" data-tip-en="View · Ctrl+wheel to zoom, Ctrl+drag to move" data-tip-ja="表示方法 · Ctrl+ホイールで拡大・縮小、Ctrl+ドラッグで移動" data-tip-zh="显示方式 · Ctrl+滚轮缩放，Ctrl+拖动移动">
+      <option value="fit" data-ko="맞춤" data-en="Fit" data-ja="フィット" data-zh="适应">맞춤</option>
+      <option value="fill" data-ko="꽉 채우기" data-en="Fill" data-ja="全体に表示" data-zh="填满">꽉 채우기</option>
+      <option value="actual" data-ko="원래 크기" data-en="Actual size" data-ja="実寸" data-zh="原始大小">원래 크기</option>
+    </select>
     <button id="btnFull" class="btn sec" style="padding:6px 10px"><svg style="width:16px;height:16px"><use href="#i-full"/></svg></button>
     <button id="btnEnd" class="btn red" style="padding:6px 12px" data-ko="끝내기" data-en="End" data-ja="終了" data-zh="结束">끝내기</button>
   </div>
@@ -162,6 +167,6 @@
 <script src="stream.min.js?v=5e2dad2e0e"></script>
 <script src="ink.min.js?v=9dfa9a774c"></script>
 <script src="chat.min.js?v=f63384006b"></script>
-<script src="support.min.js?v=f8c5260ce1"></script>
+<script src="support.min.js?v=e594f2300d"></script>
 </body>
 </html>
