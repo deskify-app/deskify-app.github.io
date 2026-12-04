@@ -3,7 +3,7 @@
 <head>
 <script src="cleanurl.min.js"></script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KHuh5be8LjEQ6vzqMVDbV9xWAb/tsXa2dc+Q36Kg61o=' 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.cloudflare.steamstatic.com; connect-src 'self' blob: https://api.deskify-app.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com http://127.0.0.1:* http://localhost:*; frame-src https://deskify-8bd6f.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9Cy8eWh4jSZ3iOy5Sm5x2XFd5Hl3nMA7YBg6MLPz/F8=' 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.cloudflare.steamstatic.com; connect-src 'self' blob: https://api.deskify-app.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseremoteconfig.googleapis.com https://www.googleapis.com http://127.0.0.1:* http://localhost:*; frame-src https://deskify-8bd6f.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
@@ -11,8 +11,8 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
 <link rel="stylesheet" href="remote.min.css?v=c2b82fbbd6">
-<link rel="stylesheet" href="designs.min.css?v=a31c1105bc">
-<link rel="stylesheet" href="look.min.css?v=4480d27a47">
+<link rel="stylesheet" href="designs.min.css?v=cc4d452866">
+<link rel="stylesheet" href="look.min.css?v=6711a65294">
 <link rel="stylesheet" href="connectsteps.min.css?v=ec57afe030">
 <script>
   (function () {
@@ -30,7 +30,8 @@
     // 디자인 (look.js): the last design seen here, before the first paint (the account's comes after sign-in).
     try {
       var lk = JSON.parse(localStorage.getItem("look") || "null"), r = document.documentElement;
-      if (lk && /^[A-Z][A-Z0-9_]+$/.test(lk.d) && lk.d !== "CLASSIC") r.setAttribute("data-design", lk.d);
+      var shut = JSON.parse(localStorage.getItem("lookClosed") || "[]");  // a seasonal design out of its period (look.js, 12-04)
+      if (lk && /^[A-Z][A-Z0-9_]+$/.test(lk.d) && lk.d !== "CLASSIC" && shut.indexOf(lk.d) < 0) r.setAttribute("data-design", lk.d);
       if (lk && (lk.b === "light" || lk.b === "dark" || lk.b === "black")) r.setAttribute("data-theme", lk.b === "black" ? "dark" : lk.b);
       if (lk && lk.b === "black") r.setAttribute("data-black", "");
     } catch (e) {}
@@ -245,7 +246,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script src="qrcode.min.js?v=4c794aa9ad"></script>
-<script src="stream.min.js?v=5e2dad2e0e"></script>
+<script src="stream.min.js?v=74f56da6a9"></script>
 <script src="fec.min.js?v=a6b446d752"></script>
 <script src="game.min.js?v=abeb914bab"></script>
 <script src="gamemouse.min.js?v=eef5bcad4f"></script>
@@ -255,10 +256,10 @@
 <script src="gamesound.min.js?v=efdc8aae44"></script>
 <script src="gamelist.min.js?v=e09116df18"></script>
 <script src="friend.min.js?v=6a593cc092"></script>
-<script src="designs.min.js?v=5675d6c2cd"></script>
-<script src="connectsteps.min.js?v=d4a42854a3"></script>
-<script src="look.min.js?v=fb6bf018e0"></script>
+<script src="designs.min.js?v=794587348f"></script>
+<script src="connectsteps.min.js?v=b15ba88e59"></script>
+<script src="look.min.js?v=7d921d2de6"></script>
 <script src="askbox.min.js?v=11fdce38a4"></script>
-<script src="remote.min.js?v=348d3a41d4"></script>
+<script src="remote.min.js?v=9f319ecee8"></script>
 </body>
 </html>
