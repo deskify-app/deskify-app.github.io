@@ -3,12 +3,28 @@
     "title": "Deskify Pro",
     "body": "광고 없이, 탭 무제한, PC와 파일 주고받기, 폰·PC 보관함 동기화까지.",
     "action": "Pro 알아보기",
-    "url": "https://play.google.com/store/apps/details?id=kr.co.sdh.deskify"
+    "url": "https://play.google.com/store/apps/details?id=kr.co.sdh.deskify",
+    "i18n": {
+      "en": { "title": "Deskify Pro", "body": "No ads, unlimited tabs, file transfer with your PC and vault sync across phone and PC.", "action": "See Pro" },
+      "ja": { "title": "Deskify Pro", "body": "広告なし、タブ無制限、PCとのファイル送受信、スマホとPCの保管庫同期まで。", "action": "Proを見る" },
+      "zh": { "title": "Deskify Pro", "body": "无广告、标签页无限制、与电脑互传文件，还有手机和电脑的保管库同步。", "action": "了解 Pro" },
+      "id": { "title": "Deskify Pro", "body": "Tanpa iklan, tab tanpa batas, kirim file dengan PC, dan sinkron brankas ponsel dan PC.", "action": "Lihat Pro" },
+      "bn": { "title": "Deskify Pro", "body": "বিজ্ঞাপন নেই, সীমাহীন ট্যাব, PC-র সাথে ফাইল আদান-প্রদান, ফোন ও PC-র ভল্ট সিঙ্ক।", "action": "Pro দেখুন" },
+      "th": { "title": "Deskify Pro", "body": "ไม่มีโฆษณา แท็บไม่จำกัด รับส่งไฟล์กับ PC และซิงค์คลังระหว่างโทรศัพท์กับ PC", "action": "ดู Pro" }
+    }
   },
   {
     "title": "폰에서도 Deskify",
-    "body": "폰·태블릿·DeX에서 같은 컴퓨터에 바로 접속해요. 동기화하면 보관함이 그대로 따라와요.",
+    "body": "폰·태블릿·DeX에서 같은 컴퓨터에 바로 접속합니다. 동기화하면 보관함이 그대로 따라옵니다.",
     "action": "Play에서 받기",
-    "url": "https://play.google.com/store/apps/details?id=kr.co.sdh.deskify"
+    "url": "https://play.google.com/store/apps/details?id=kr.co.sdh.deskify",
+    "i18n": {
+      "en": { "title": "Deskify on your phone", "body": "Connect to the same computers from your phone, tablet or DeX. With sync, your vault comes along.", "action": "Get it on Play" },
+      "ja": { "title": "スマホでも Deskify", "body": "スマホ・タブレット・DeXから同じコンピューターにすぐ接続できます。同期すれば保管庫もそのまま使えます。", "action": "Playで入手" },
+      "zh": { "title": "手机上也用 Deskify", "body": "在手机、平板或 DeX 上直接连接同样的电脑。开启同步后，保管库也一起带过来。", "action": "在 Play 获取" },
+      "id": { "title": "Deskify di ponsel", "body": "Sambungkan ke komputer yang sama dari ponsel, tablet, atau DeX. Dengan sinkron, brankas ikut terbawa.", "action": "Unduh di Play" },
+      "bn": { "title": "ফোনেও Deskify", "body": "ফোন, ট্যাবলেট বা DeX থেকে একই কম্পিউটারে সরাসরি সংযোগ করুন। সিঙ্ক করলে ভল্টও সাথে থাকে।", "action": "Play থেকে নিন" },
+      "th": { "title": "Deskify บนโทรศัพท์", "body": "เชื่อมต่อคอมพิวเตอร์เครื่องเดิมได้ทันทีจากโทรศัพท์ แท็บเล็ต หรือ DeX เมื่อซิงค์ คลังก็ตามไปด้วย", "action": "ดาวน์โหลดจาก Play" }
+    }
   }
 ]
