@@ -88,6 +88,12 @@ h1, h2, h3, p { margin: 0; }
 [lang-en], [lang-ja], [lang-zh] { display: none; }
 :root[data-lang="en"] [lang-ko], :root[data-lang="ja"] [lang-ko], :root[data-lang="zh"] [lang-ko] { display: none; }
 :root[data-lang="en"] [lang-en], :root[data-lang="ja"] [lang-ja], :root[data-lang="zh"] [lang-zh] { display: revert; }
+[lang-id], [lang-bn], [lang-th] { display: none; }
+:root[data-lang="id"] [lang-ko], :root[data-lang="bn"] [lang-ko], :root[data-lang="th"] [lang-ko] { display: none; }
+:root[data-lang="id"] [lang-id], :root[data-lang="bn"] [lang-bn], :root[data-lang="th"] [lang-th] { display: revert; }
+/* Bengali / Thai (12-21): marks above and below the letters need taller lines, and negative tracking breaks them */
+:root[data-lang="bn"] body *, :root[data-lang="th"] body * { letter-spacing: 0; }
+:root[data-lang="bn"] body :is(h1, h2, h3), :root[data-lang="th"] body :is(h1, h2, h3) { line-height: 1.35; }
 
 /* policy pages (Korean + English): ja / zh read the English text under a one-line note; the bar and footer keep their 4 languages */
 :root.koen[data-lang="ja"] main [lang-en], :root.koen[data-lang="zh"] main [lang-en] { display: revert; }

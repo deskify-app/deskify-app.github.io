@@ -5,9 +5,11 @@
   var koen = root.classList.contains("koen");
 
   // Language: ?lang= from the apps (their UI language) for this visit, else #en, else the visitor's last choice,
-  // else the browser's first supported language (ko, en, ja, zh: any Chinese reads 简体中文), else English.
+  // else the browser's first supported language (ko, en, ja, zh: any Chinese reads 简体中文; id, bn, th only on pages
+  // marked <html class="xl"> — the others have no text in them, so a saved id/bn/th falls through), else English.
   // Policy pages (html.koen, Korean + English only): a Korean reader sent to #en reads English.
-  var pick = function (s) { s = String(s || "").toLowerCase(); return /^(ko|en|ja|zh)/.test(s) ? s.slice(0, 2) : ""; };
+  var XL = root.classList.contains("xl");
+  var pick = function (s) { s = String(s || "").toLowerCase(); if (/^(ko|en|ja|zh)/.test(s)) return s.slice(0, 2); var x = XL && /^(id|in|bn|th)(?![a-z])/.exec(s); return x ? (x[1] === "in" ? "id" : x[1]) : ""; };
   var q = /[?&]lang=([A-Za-z-]+)/.exec(location.search);
   var lang = q ? pick(q[1]) : !koen && location.hash === "#en" ? "en" : "";
   if (!lang) { try { lang = pick(localStorage.getItem("lang")); } catch (e) {} }
