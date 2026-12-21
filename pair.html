@@ -7,13 +7,14 @@
 <title>Deskify 브라우저 연결 · Connect a browser</title>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
   .pair { max-width: 520px; margin: 0 auto; text-align: center; }
   .pair h1 { font-size: 24px; margin: 8px 0 10px; }
   .pair p { line-height: 1.6; }
   .pair .btns { display: grid; gap: 10px; margin: 22px auto 8px; max-width: 320px; }
   .pair .btn { display: block; padding: 12px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid rgba(127,127,127,.35); }
+  .pair .btn[hidden] { display: none; }  /* 'Open in the app' shows on Android only (the script unhides it) */
   .pair .btn.primary { background: #3B6FE0; color: #fff; border-color: #3B6FE0; }
   .pair .note { font-size: 13.5px; opacity: .75; }
   .pair hr { margin: 34px 0; border: 0; border-top: 1px solid rgba(127,127,127,.25); }
@@ -21,8 +22,8 @@
 <script>
   (function () {
     // Language: ?lang= from the apps (their UI language) for this visit, else #en, else the visitor's last choice,
-    // else the browser's first supported language (ko, en, ja, zh: any Chinese reads 简体中文), else English.
-    var pick = function (s) { s = String(s || "").toLowerCase(); return /^(ko|en|ja|zh)/.test(s) ? s.slice(0, 2) : ""; };
+    // else the browser's first supported language (ko, en, ja, zh: any Chinese reads 简体中文; id (old code in), bn, th), else English.
+    var pick = function (s) { s = String(s || "").toLowerCase(); if (/^(ko|en|ja|zh)/.test(s)) return s.slice(0, 2); var x = /^(id|in|bn|th)(?![a-z])/.exec(s); return x ? (x[1] === "in" ? "id" : x[1]) : ""; };
     var q = /[?&]lang=([A-Za-z-]+)/.exec(location.search);
     var lang = q ? pick(q[1]) : location.hash === "#en" ? "en" : "";
     if (!lang) { try { lang = pick(localStorage.getItem("lang")); } catch (e) {} }
@@ -33,12 +34,21 @@
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   })();
 </script>
+<style>
+  /* id / bn / th: style.css (shared with the info pages) knows only ko / en / ja / zh. */
+  [lang-id], [lang-bn], [lang-th] { display: none; }
+  :root[data-lang="id"] [lang-ko], :root[data-lang="bn"] [lang-ko], :root[data-lang="th"] [lang-ko] { display: none; }
+  :root[data-lang="id"] [lang-id], :root[data-lang="bn"] [lang-bn], :root[data-lang="th"] [lang-th] { display: revert; }
+  :root[data-lang="bn"] body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Kohinoor Bangla", "Bangla Sangam MN", system-ui, sans-serif; word-break: normal; }
+  :root[data-lang="th"] body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", "Noto Sans Thai", "Thonburi", system-ui, sans-serif; word-break: normal; line-break: auto; }
+  :root[data-lang="bn"] body *, :root[data-lang="th"] body * { letter-spacing: 0; }
+</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">Deskify</a>
-    <nav><a href="./"><span lang-ko>홈</span><span lang-en>Home</span><span lang-ja>ホーム</span><span lang-zh>首页</span></a><select class="lang lang-menu" id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option></select></nav>
+    <nav><a href="./"><span lang-ko>홈</span><span lang-en>Home</span><span lang-ja>ホーム</span><span lang-zh>首页</span><span lang-id>Beranda</span><span lang-bn>হোম</span><span lang-th>หน้าแรก</span></a><select class="lang lang-menu" id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="th">ไทย</option></select></nav>
   </div>
 </header>
 <main class="doc pair">
@@ -79,6 +89,33 @@
   </div>
   <p class="note">如果在电脑上打开了此页面，请访问 <a href="remote.html">deskify-app.com/remote.html</a>。</p>
   </div>
+  <div lang-id>
+  <h1>Pindai QR ini dengan aplikasi Deskify</h1>
+  <p>QR ini menghubungkan browser komputer ke PC Anda. Buka <b>Deskify</b> di ponsel dan pindai lagi dengan <b>tombol QR (Hubungkan browser)</b> di bagian atas Brankas.</p>
+  <div class="btns">
+    <a class="btn primary" id="openAppId" href="#" hidden>Buka di aplikasi Deskify</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=kr.co.sdh.deskify">Dapatkan Deskify di Google Play</a>
+  </div>
+  <p class="note">Membuka ini di komputer? Buka <a href="remote.html">deskify-app.com/remote.html</a>.</p>
+  </div>
+  <div lang-bn>
+  <h1>এই QR-টি Deskify অ্যাপ দিয়ে স্ক্যান করুন</h1>
+  <p>এই QR একটি কম্পিউটারের ব্রাউজারকে আপনার PC-র সঙ্গে সংযুক্ত করে। ফোনে <b>Deskify</b> খুলুন এবং ভল্টের ওপরের <b>QR বোতাম (ব্রাউজার সংযোগ)</b> দিয়ে আবার স্ক্যান করুন।</p>
+  <div class="btns">
+    <a class="btn primary" id="openAppBn" href="#" hidden>Deskify অ্যাপে খুলুন</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=kr.co.sdh.deskify">Google Play থেকে Deskify নিন</a>
+  </div>
+  <p class="note">কম্পিউটারে খুলেছেন? <a href="remote.html">deskify-app.com/remote.html</a>-এ যান।</p>
+  </div>
+  <div lang-th>
+  <h1>สแกน QR นี้ด้วยแอป Deskify</h1>
+  <p>QR นี้ใช้เชื่อมต่อเบราว์เซอร์ของคอมพิวเตอร์กับ PC ของคุณ เปิด <b>Deskify</b> บนโทรศัพท์แล้วสแกนอีกครั้งด้วย <b>ปุ่ม QR (เชื่อมต่อเบราว์เซอร์)</b> ที่ด้านบนของคลัง</p>
+  <div class="btns">
+    <a class="btn primary" id="openAppTh" href="#" hidden>เปิดในแอป Deskify</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=kr.co.sdh.deskify">รับ Deskify บน Google Play</a>
+  </div>
+  <p class="note">เปิดหน้านี้บนคอมพิวเตอร์? ไปที่ <a href="remote.html">deskify-app.com/remote.html</a></p>
+  </div>
 </main>
 <script>
   // On Android: a button that hands the pairing to the app by name (when the App Link wasn't verified yet, or the
@@ -89,13 +126,13 @@
     var back = encodeURIComponent('https://play.google.com/store/apps/details?id=kr.co.sdh.deskify');
     // The old host on purpose: installs from before the domain move only know that one; newer ones know both.
     var url = 'intent://deskify-app.com/pair?pair=' + m[1] + '#Intent;scheme=https;package=kr.co.sdh.deskify;S.browser_fallback_url=' + back + ';end';
-    ['openApp', 'openAppEn', 'openAppJa', 'openAppZh'].forEach(function (id) { var a = document.getElementById(id); a.href = url; a.hidden = false; });
+    ['openApp', 'openAppEn', 'openAppJa', 'openAppZh', 'openAppId', 'openAppBn', 'openAppTh'].forEach(function (id) { var a = document.getElementById(id); a.href = url; a.hidden = false; });
   })();
 </script>
 <script>
-  // The language menu (한국어 / English / 日本語 / 简体中文); the choice is remembered.
+  // The language menu (한국어 / English / 日本語 / 简体中文 / Bahasa Indonesia / বাংলা / ไทย); the choice is remembered.
   (function () {
-    var titles = { ko: "Deskify 브라우저 연결", en: "Deskify · Connect a browser", ja: "Deskify · ブラウザーを接続", zh: "Deskify · 连接浏览器" };
+    var titles = { ko: "Deskify 브라우저 연결", en: "Deskify · Connect a browser", ja: "Deskify · ブラウザーを接続", zh: "Deskify · 连接浏览器", id: "Deskify · Hubungkan browser", bn: "Deskify · ব্রাউজার সংযোগ", th: "Deskify · เชื่อมต่อเบราว์เซอร์" };
     var m = document.getElementById("lang"), root = document.documentElement;
     function apply(l) { root.setAttribute("data-lang", l); root.lang = l === "zh" ? "zh-CN" : l; m.value = l; if (titles[l]) document.title = titles[l]; }
     m.addEventListener("change", function () { try { localStorage.setItem("lang", m.value); } catch (e) {} apply(m.value); });

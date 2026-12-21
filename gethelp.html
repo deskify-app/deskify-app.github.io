@@ -3,7 +3,7 @@
 <head>
 <script src="cleanurl.min.js"></script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jTFzZMSsi22zad7BpcRx0i6xQPfAaz3Wt52wRU07OAE=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https://api.deskify-app.com http://127.0.0.1:* http://localhost:*; frame-src deskify-support:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5PKrgItjWQzGnCFVn+YW1Ji+GTacQaOQzAKnotgzSLE=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https://api.deskify-app.com http://127.0.0.1:* http://localhost:*; frame-src deskify-support:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
@@ -11,13 +11,13 @@
 <title>Deskify 도움 받기</title>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
-<link rel="stylesheet" href="remote.min.css?v=e43b1cff73">
-<link rel="stylesheet" href="gethelp.min.css?v=2a7b500ab6">
+<link rel="stylesheet" href="remote.min.css?v=bc823c981e">
+<link rel="stylesheet" href="gethelp.min.css?v=05b316f19d">
 <script>
   (function () {
     // Language: ?lang= from the apps (their UI language) for this visit, else #en, else the visitor's last choice,
-    // else the browser's first supported language (ko, en, ja, zh: any Chinese reads 简体中文), else English.
-    var pick = function (s) { s = String(s || "").toLowerCase(); return /^(ko|en|ja|zh)/.test(s) ? s.slice(0, 2) : ""; };
+    // else the browser's first supported language (ko, en, ja, zh: any Chinese reads 简体中文; id (old code in), bn, th), else English.
+    var pick = function (s) { s = String(s || "").toLowerCase(); if (/^(ko|en|ja|zh)/.test(s)) return s.slice(0, 2); var x = /^(id|in|bn|th)(?![a-z])/.exec(s); return x ? (x[1] === "in" ? "id" : x[1]) : ""; };
     var q = /[?&]lang=([A-Za-z-]+)/.exec(location.search);
     var lang = q ? pick(q[1]) : location.hash === "#en" ? "en" : "";
     if (!lang) { try { lang = pick(localStorage.getItem("lang")); } catch (e) {} }
@@ -40,10 +40,10 @@
 </defs></svg>
 
 <header class="rm-top">
-  <a class="rm-brand" href="./"><img class="rm-logo" src="icon.png" alt="" width="26" height="26"><b>Deskify</b><span class="rm-tag"><span lang-ko>도움 받기</span><span lang-en>Get help</span><span lang-ja>サポートを受ける</span><span lang-zh>获取协助</span></span></a>
+  <a class="rm-brand" href="./"><img class="rm-logo" src="icon.png" alt="" width="26" height="26"><b>Deskify</b><span class="rm-tag"><span lang-ko>도움 받기</span><span lang-en>Get help</span><span lang-ja>サポートを受ける</span><span lang-zh>获取协助</span><span lang-id>Minta bantuan</span><span lang-bn>সাহায্য নিন</span><span lang-th>ขอความช่วยเหลือ</span></span></a>
   <div class="rm-top-r">
-    <a class="rm-pill" href="help#support"><span lang-ko>도움말</span><span lang-en>Help</span><span lang-ja>ヘルプ</span><span lang-zh>帮助</span></a>
-    <select class="rm-pill lang-menu" id="btnLang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option></select>
+    <a class="rm-pill" href="help#support"><span lang-ko>도움말</span><span lang-en>Help</span><span lang-ja>ヘルプ</span><span lang-zh>帮助</span><span lang-id>Bantuan</span><span lang-bn>সাহায্য</span><span lang-th>ช่วยเหลือ</span></a>
+    <select class="rm-pill lang-menu" id="btnLang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="th">ไทย</option></select>
   </div>
 </header>
 
@@ -51,14 +51,14 @@
   <section id="start">
     <div class="gh-hero">
       <svg class="gh-logo" aria-hidden="true"><use href="#i-logo"/></svg>
-      <div class="gh-brand">Deskify <span lang-ko>원격 지원</span><span lang-en>Remote support</span><span lang-ja>リモートサポート</span><span lang-zh>远程协助</span></div>
+      <div class="gh-brand">Deskify <span lang-ko>원격 지원</span><span lang-en>Remote support</span><span lang-ja>リモートサポート</span><span lang-zh>远程协助</span><span lang-id>Dukungan jarak jauh</span><span lang-bn>রিমোট সাপোর্ট</span><span lang-th>ความช่วยเหลือระยะไกล</span></div>
       <h1 id="reqTitle" hidden></h1>
       <p id="reqMail" class="gh-mail" hidden></p>
-      <p id="reqWho" class="gh-who" hidden><span lang-ko>이름은 도우미가 직접 정한 것입니다 · 아는 사람일 때만 계속하세요. 은행·경찰·관공서는 원격 지원을 요구하지 않습니다.</span><span lang-en>The name is one the helper chose · Continue only if you know them. Banks, police and government offices don't ask for remote access.</span><span lang-ja>名前はサポートする人が自分で設定したものです · 知っている相手の場合のみ続けてください。銀行・警察・官公庁がリモートサポートを求めることはありません。</span><span lang-zh>名字由协助者自行设置 · 仅在确认认识对方时继续。银行、警察和政府机关不会要求远程协助。</span></p>
+      <p id="reqWho" class="gh-who" hidden><span lang-ko>이름은 도우미가 직접 정한 것입니다 · 아는 사람일 때만 계속하세요. 은행·경찰·관공서는 원격 지원을 요구하지 않습니다.</span><span lang-en>The name is one the helper chose · Continue only if you know them. Banks, police and government offices don't ask for remote access.</span><span lang-ja>名前はサポートする人が自分で設定したものです · 知っている相手の場合のみ続けてください。銀行・警察・官公庁がリモートサポートを求めることはありません。</span><span lang-zh>名字由协助者自行设置 · 仅在确认认识对方时继续。银行、警察和政府机关不会要求远程协助。</span><span lang-id>Nama ini dipilih sendiri oleh penolong · Lanjutkan hanya jika Anda mengenalnya. Bank, polisi, dan kantor pemerintah tidak meminta akses jarak jauh.</span><span lang-bn>নামটি সাহায্যকারী নিজেই রেখেছেন · চিনলে তবেই চালিয়ে যান। ব্যাংক, পুলিশ ও সরকারি অফিস রিমোট অ্যাক্সেস চায় না।</span><span lang-th>ชื่อนี้ผู้ช่วยเหลือตั้งเอง · ดำเนินการต่อเฉพาะเมื่อคุณรู้จักเขา ธนาคาร ตำรวจ และหน่วยงานรัฐไม่ขอการเข้าถึงระยะไกล</span></p>
     </div>
 
     <div class="gh-code-box">
-      <div class="gh-code-label"><span lang-ko>도우미 번호</span><span lang-en>Helper's code</span><span lang-ja>サポートする人の番号</span><span lang-zh>协助者号码</span></div>
+      <div class="gh-code-label"><span lang-ko>도우미 번호</span><span lang-en>Helper's code</span><span lang-ja>サポートする人の番号</span><span lang-zh>协助者号码</span><span lang-id>Kode penolong</span><span lang-bn>সাহায্যকারীর কোড</span><span lang-th>รหัสของผู้ช่วยเหลือ</span></div>
       <div id="codeShow" class="gh-code" hidden></div>
       <input id="codeIn" class="gh-code-in" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="000 000 000" aria-label="9자리 번호">
       <div id="codeLeft" class="gh-left"></div>
@@ -69,65 +69,65 @@
       <article id="wayOpen" class="gh-way" hidden>
         <div class="gh-way-n">1</div>
         <div class="gh-way-b">
-          <h2><span lang-ko>도움 받기 열기</span><span lang-en>Open Get help</span><span lang-ja>「サポートを受ける」を開く</span><span lang-zh>打开“获取协助”</span></h2>
-          <p><span lang-ko>설치한 'Deskify 도움 받기'를 이 번호로 엽니다.</span><span lang-en>Opens the installed "Deskify Get help" with this code.</span><span lang-ja>インストール済みの「Deskify サポートを受ける」をこの番号で開きます。</span><span lang-zh>使用此号码打开已安装的“Deskify 获取协助”。</span></p>
-          <button id="btnOpen" class="gh-btn" type="button"><svg aria-hidden="true"><use href="#i-open"/></svg><span lang-ko>도움 받기 열기</span><span lang-en>Open Get help</span><span lang-ja>「サポートを受ける」を開く</span><span lang-zh>打开“获取协助”</span></button>
-          <p id="openHint" class="gh-hint" hidden><span lang-ko>열리지 않으면 아래 '프로그램 받기'로 받으세요.</span><span lang-en>Nothing opened? Get the program below.</span><span lang-ja>開かない場合は、下の「プログラムを入手」からダウンロードしてください。</span><span lang-zh>如果未能打开，请通过下方的“获取程序”进行下载。</span></p>
+          <h2><span lang-ko>도움 받기 열기</span><span lang-en>Open Get help</span><span lang-ja>「サポートを受ける」を開く</span><span lang-zh>打开“获取协助”</span><span lang-id>Buka Minta bantuan</span><span lang-bn>সাহায্য নিন খুলুন</span><span lang-th>เปิดขอความช่วยเหลือ</span></h2>
+          <p><span lang-ko>설치한 'Deskify 도움 받기'를 이 번호로 엽니다.</span><span lang-en>Opens the installed "Deskify Get help" with this code.</span><span lang-ja>インストール済みの「Deskify サポートを受ける」をこの番号で開きます。</span><span lang-zh>使用此号码打开已安装的“Deskify 获取协助”。</span><span lang-id>Membuka "Minta bantuan Deskify" yang terinstal dengan kode ini.</span><span lang-bn>ইনস্টল করা "Deskify দিয়ে সাহায্য নিন" এই কোড দিয়ে খোলে।</span><span lang-th>เปิด "Deskify ขอความช่วยเหลือ" ที่ติดตั้งไว้ด้วยรหัสนี้</span></p>
+          <button id="btnOpen" class="gh-btn" type="button"><svg aria-hidden="true"><use href="#i-open"/></svg><span lang-ko>도움 받기 열기</span><span lang-en>Open Get help</span><span lang-ja>「サポートを受ける」を開く</span><span lang-zh>打开“获取协助”</span><span lang-id>Buka Minta bantuan</span><span lang-bn>সাহায্য নিন খুলুন</span><span lang-th>เปิดขอความช่วยเหลือ</span></button>
+          <p id="openHint" class="gh-hint" hidden><span lang-ko>열리지 않으면 아래 '프로그램 받기'로 받으세요.</span><span lang-en>Nothing opened? Get the program below.</span><span lang-ja>開かない場合は、下の「プログラムを入手」からダウンロードしてください。</span><span lang-zh>如果未能打开，请通过下方的“获取程序”进行下载。</span><span lang-id>Tidak terbuka? Unduh programnya di bawah.</span><span lang-bn>কিছু খুলল না? নিচে প্রোগ্রামটি নিন।</span><span lang-th>ไม่เปิดขึ้นมา? ดาวน์โหลดโปรแกรมด้านล่าง</span></p>
         </div>
       </article>
 
       <article id="wayGet" class="gh-way">
         <div class="gh-way-n" data-n="get">2</div>
         <div class="gh-way-b">
-          <h2><span lang-ko>프로그램 받기</span><span lang-en>Get the program</span><span lang-ja>プログラムを入手</span><span lang-zh>获取程序</span> <small class="gh-os">Windows</small></h2>
-          <p><span lang-ko>'Deskify 도움 받기'를 받아 실행합니다. 도우미가 허락을 받아 화면을 보고 도울 수 있습니다.</span><span lang-en>Download and run "Deskify Get help". With your permission, the helper can see and help with your screen.</span><span lang-ja>「Deskify サポートを受ける」をダウンロードして実行します。許可を得たサポートする人が画面を確認し、サポートできます。</span><span lang-zh>下载并运行“Deskify 获取协助”。经你允许后，协助者可以查看你的屏幕并提供协助。</span></p>
+          <h2><span lang-ko>프로그램 받기</span><span lang-en>Get the program</span><span lang-ja>プログラムを入手</span><span lang-zh>获取程序</span><span lang-id>Unduh program</span><span lang-bn>প্রোগ্রাম নিন</span><span lang-th>ดาวน์โหลดโปรแกรม</span> <small class="gh-os">Windows</small></h2>
+          <p><span lang-ko>'Deskify 도움 받기'를 받아 실행합니다. 도우미가 허락을 받아 화면을 보고 도울 수 있습니다.</span><span lang-en>Download and run "Deskify Get help". With your permission, the helper can see and help with your screen.</span><span lang-ja>「Deskify サポートを受ける」をダウンロードして実行します。許可を得たサポートする人が画面を確認し、サポートできます。</span><span lang-zh>下载并运行“Deskify 获取协助”。经你允许后，协助者可以查看你的屏幕并提供协助。</span><span lang-id>Unduh dan jalankan "Minta bantuan Deskify". Dengan izin Anda, penolong dapat melihat dan membantu layar Anda.</span><span lang-bn>"Deskify দিয়ে সাহায্য নিন" ডাউনলোড করে চালান। আপনার অনুমতিতে সাহায্যকারী আপনার স্ক্রিন দেখে সাহায্য করতে পারেন।</span><span lang-th>ดาวน์โหลดและเรียกใช้ "Deskify ขอความช่วยเหลือ" เมื่อคุณอนุญาต ผู้ช่วยเหลือจะดูและช่วยเรื่องหน้าจอของคุณได้</span></p>
           <div class="gh-two">
-            <a id="btnRun" class="gh-btn" href="#" aria-disabled="true"><svg aria-hidden="true"><use href="#i-download"/></svg><span><span lang-ko>설치 없이 실행</span><span lang-en>Run without installing</span><span lang-ja>インストールせずに実行</span><span lang-zh>无需安装直接运行</span></span></a>
-            <a id="btnGet" class="gh-btn sec sm2" href="#" aria-disabled="true"><span><span lang-ko>설치하기 · 다음부터 링크로 바로 열림</span><span lang-en>Install · links open it from then on</span><span lang-ja>インストール · 次回からはリンクですぐに開きます</span><span lang-zh>安装 · 此后可通过链接直接打开</span></span></a>
+            <a id="btnRun" class="gh-btn" href="#" aria-disabled="true"><svg aria-hidden="true"><use href="#i-download"/></svg><span><span lang-ko>설치 없이 실행</span><span lang-en>Run without installing</span><span lang-ja>インストールせずに実行</span><span lang-zh>无需安装直接运行</span><span lang-id>Jalankan tanpa instal</span><span lang-bn>ইনস্টল ছাড়া চালান</span><span lang-th>เรียกใช้โดยไม่ติดตั้ง</span></span></a>
+            <a id="btnGet" class="gh-btn sec sm2" href="#" aria-disabled="true"><span><span lang-ko>설치하기 · 다음부터 링크로 바로 열림</span><span lang-en>Install · links open it from then on</span><span lang-ja>インストール · 次回からはリンクですぐに開きます</span><span lang-zh>安装 · 此后可通过链接直接打开</span><span lang-id>Instal · selanjutnya tautan langsung membukanya</span><span lang-bn>ইনস্টল · এরপর লিংকেই খুলবে</span><span lang-th>ติดตั้ง · ครั้งต่อไปลิงก์จะเปิดได้ทันที</span></span></a>
           </div>
           <ul class="gh-which">
-            <li><b><span lang-ko>설치 없이 실행:</span><span lang-en>Run without installing:</span><span lang-ja>インストールせずに実行:</span><span lang-zh>无需安装直接运行：</span></b> <span lang-ko>한 번만 도움받을 때 · 다음엔 받은 파일을 다시 눌러 실행합니다</span><span lang-en>for getting help once · next time, open the downloaded file again</span><span lang-ja>一度だけサポートを受ける場合 · 次回はダウンロードしたファイルを再度開いて実行します</span><span lang-zh>仅接受一次协助时 · 下次请再次打开已下载的文件运行</span></li>
-            <li><b><span lang-ko>설치하기:</span><span lang-en>Install:</span><span lang-ja>インストール:</span><span lang-zh>安装：</span></b> <span lang-ko>자주 도움받는 가족이라면 · 다음부터 링크만 누르면 바로 열립니다</span><span lang-en>for family who get help often · from then on, a link opens it right away</span><span lang-ja>よくサポートを受けるご家族なら · 次回からはリンクをクリックするだけですぐに開きます</span><span lang-zh>适合经常接受协助的家人 · 此后点击链接即可直接打开</span></li>
+            <li><b><span lang-ko>설치 없이 실행:</span><span lang-en>Run without installing:</span><span lang-ja>インストールせずに実行:</span><span lang-zh>无需安装直接运行：</span><span lang-id>Jalankan tanpa instal:</span><span lang-bn>ইনস্টল ছাড়া চালান:</span><span lang-th>เรียกใช้โดยไม่ติดตั้ง:</span></b> <span lang-ko>한 번만 도움받을 때 · 다음엔 받은 파일을 다시 눌러 실행합니다</span><span lang-en>for getting help once · next time, open the downloaded file again</span><span lang-ja>一度だけサポートを受ける場合 · 次回はダウンロードしたファイルを再度開いて実行します</span><span lang-zh>仅接受一次协助时 · 下次请再次打开已下载的文件运行</span><span lang-id>untuk dibantu sekali · lain kali, buka lagi file yang diunduh</span><span lang-bn>একবার সাহায্য নেওয়ার জন্য · পরের বার ডাউনলোড করা ফাইলটি আবার খুলুন</span><span lang-th>สำหรับขอความช่วยเหลือครั้งเดียว · ครั้งต่อไปให้เปิดไฟล์ที่ดาวน์โหลดไว้อีกครั้ง</span></li>
+            <li><b><span lang-ko>설치하기:</span><span lang-en>Install:</span><span lang-ja>インストール:</span><span lang-zh>安装：</span><span lang-id>Instal:</span><span lang-bn>ইনস্টল:</span><span lang-th>ติดตั้ง:</span></b> <span lang-ko>자주 도움받는 가족이라면 · 다음부터 링크만 누르면 바로 열립니다</span><span lang-en>for family who get help often · from then on, a link opens it right away</span><span lang-ja>よくサポートを受けるご家族なら · 次回からはリンクをクリックするだけですぐに開きます</span><span lang-zh>适合经常接受协助的家人 · 此后点击链接即可直接打开</span><span lang-id>untuk keluarga yang sering dibantu · selanjutnya tautan langsung membukanya</span><span lang-bn>যে পরিবারের সদস্য প্রায়ই সাহায্য নেন · এরপর লিংকেই সঙ্গে সঙ্গে খুলবে</span><span lang-th>สำหรับครอบครัวที่ขอความช่วยเหลือบ่อย · ครั้งต่อไปแค่กดลิงก์ก็เปิดได้ทันที</span></li>
           </ul>
-          <p id="getSoon" class="gh-soon"><span lang-ko>Windows판 공개 때 제공</span><span lang-en>Coming with the Windows app</span><span lang-ja>Windows 版の公開時に提供</span><span lang-zh>Windows 版发布时提供</span></p>
-          <p id="getOther" class="gh-hint" hidden><span lang-ko>이 프로그램은 Windows PC용입니다. 다른 기기에서는 위의 '화면만 보여 주기'를 쓰거나, PC에서 이 링크를 여세요.</span><span lang-en>This program is for Windows PCs. On other devices use "Just show my screen" above, or open this link on your PC.</span><span lang-ja>このプログラムは Windows PC 用です。他の端末では上の「画面だけ見せる」を使用するか、PC でこのリンクを開いてください。</span><span lang-zh>此程序适用于 Windows PC。在其他设备上，请使用上方的“只共享屏幕”，或在电脑上打开此链接。</span></p>
+          <p id="getSoon" class="gh-soon"><span lang-ko>Windows판 공개 때 제공</span><span lang-en>Coming with the Windows app</span><span lang-ja>Windows 版の公開時に提供</span><span lang-zh>Windows 版发布时提供</span><span lang-id>Hadir bersama aplikasi Windows</span><span lang-bn>Windows অ্যাপের সঙ্গে আসছে</span><span lang-th>มาพร้อมแอป Windows</span></p>
+          <p id="getOther" class="gh-hint" hidden><span lang-ko>이 프로그램은 Windows PC용입니다. 다른 기기에서는 위의 '화면만 보여 주기'를 쓰거나, PC에서 이 링크를 여세요.</span><span lang-en>This program is for Windows PCs. On other devices use "Just show my screen" above, or open this link on your PC.</span><span lang-ja>このプログラムは Windows PC 用です。他の端末では上の「画面だけ見せる」を使用するか、PC でこのリンクを開いてください。</span><span lang-zh>此程序适用于 Windows PC。在其他设备上，请使用上方的“只共享屏幕”，或在电脑上打开此链接。</span><span lang-id>Program ini untuk PC Windows. Di perangkat lain gunakan "Tampilkan layar saya" di atas, atau buka tautan ini di PC Anda.</span><span lang-bn>এই প্রোগ্রামটি Windows PC-র জন্য। অন্য ডিভাইসে ওপরের "আমার স্ক্রিন দেখান" ব্যবহার করুন, অথবা PC-তে এই লিংকটি খুলুন।</span><span lang-th>โปรแกรมนี้สำหรับ PC Windows บนอุปกรณ์อื่นให้ใช้ "แสดงหน้าจอของฉัน" ด้านบน หรือเปิดลิงก์นี้บน PC</span></p>
         </div>
       </article>
 
       <article id="wayShare" class="gh-way">
         <div class="gh-way-n" data-n="share">3</div>
         <div class="gh-way-b">
-          <h2><span lang-ko>설치 없이 화면만 보여 주기</span><span lang-en>Just show my screen, no install</span><span lang-ja>インストールせずに画面だけ見せる</span><span lang-zh>无需安装，只共享屏幕</span></h2>
-          <p><span lang-ko>이 브라우저에서 바로 화면을 보여 줍니다. 도우미는 보기만 하고 조작할 수 없습니다 (Windows·Mac의 Chrome·Edge·Safari).</span><span lang-en>Shows your screen from this browser right away. The helper can only look, not control (Chrome, Edge or Safari on Windows or Mac).</span><span lang-ja>このブラウザーですぐに画面を表示します。サポートする人は表示のみで、操作はできません (Windows・Mac の Chrome・Edge・Safari)。</span><span lang-zh>在此浏览器中直接显示屏幕。协助者仅能查看，无法操作 (Windows、Mac 上的 Chrome、Edge、Safari)。</span></p>
-          <button id="btnShare" class="gh-btn" type="button"><svg aria-hidden="true"><use href="#i-screen"/></svg><span lang-ko>화면만 보여 주기</span><span lang-en>Show my screen</span><span lang-ja>画面だけ見せる</span><span lang-zh>只共享屏幕</span></button>
+          <h2><span lang-ko>설치 없이 화면만 보여 주기</span><span lang-en>Just show my screen, no install</span><span lang-ja>インストールせずに画面だけ見せる</span><span lang-zh>无需安装，只共享屏幕</span><span lang-id>Tampilkan layar saja, tanpa instal</span><span lang-bn>ইনস্টল ছাড়া শুধু স্ক্রিন দেখান</span><span lang-th>แสดงหน้าจออย่างเดียว ไม่ต้องติดตั้ง</span></h2>
+          <p><span lang-ko>이 브라우저에서 바로 화면을 보여 줍니다. 도우미는 보기만 하고 조작할 수 없습니다 (Windows·Mac의 Chrome·Edge·Safari).</span><span lang-en>Shows your screen from this browser right away. The helper can only look, not control (Chrome, Edge or Safari on Windows or Mac).</span><span lang-ja>このブラウザーですぐに画面を表示します。サポートする人は表示のみで、操作はできません (Windows・Mac の Chrome・Edge・Safari)。</span><span lang-zh>在此浏览器中直接显示屏幕。协助者仅能查看，无法操作 (Windows、Mac 上的 Chrome、Edge、Safari)。</span><span lang-id>Langsung menampilkan layar Anda dari browser ini. Penolong hanya dapat melihat, tidak mengontrol (Chrome, Edge, atau Safari di Windows atau Mac).</span><span lang-bn>এই ব্রাউজার থেকেই সঙ্গে সঙ্গে আপনার স্ক্রিন দেখায়। সাহায্যকারী শুধু দেখতে পারেন, নিয়ন্ত্রণ নয় (Windows বা Mac-এ Chrome, Edge বা Safari)।</span><span lang-th>แสดงหน้าจอของคุณจากเบราว์เซอร์นี้ได้ทันที ผู้ช่วยเหลือดูได้อย่างเดียว ควบคุมไม่ได้ (Chrome, Edge หรือ Safari บน Windows หรือ Mac)</span></p>
+          <button id="btnShare" class="gh-btn" type="button"><svg aria-hidden="true"><use href="#i-screen"/></svg><span lang-ko>화면만 보여 주기</span><span lang-en>Show my screen</span><span lang-ja>画面だけ見せる</span><span lang-zh>只共享屏幕</span><span lang-id>Tampilkan layar saya</span><span lang-bn>আমার স্ক্রিন দেখান</span><span lang-th>แสดงหน้าจอของฉัน</span></button>
           <p id="shareNo" class="gh-hint" hidden></p>
         </div>
       </article>
     </div>
 
-    <p class="gh-safe"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><span lang-ko>허락 없이는 조작할 수 없습니다 · 언제든 [끝내기]로 멈출 수 있습니다</span><span lang-en>Nobody can control your PC without your permission · You can stop any time with [End]</span><span lang-ja>許可なく操作されることはありません · いつでも [終了] で停止できます</span><span lang-zh>未经允许无法操作 · 可随时通过 [结束] 停止</span></span></p>
-    <p class="gh-scam"><span lang-ko>모르는 사람이 전화로 번호를 알려 달라고 하면 절대 알려 주지 마세요.</span><span lang-en>If a stranger calls and asks for the code, never give it.</span><span lang-ja>見知らぬ人から電話で番号を尋ねられても、絶対に教えないでください。</span><span lang-zh>如果有陌生人通过电话索要号码，切勿告知。</span></p>
+    <p class="gh-safe"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><span lang-ko>허락 없이는 조작할 수 없습니다 · 언제든 [끝내기]로 멈출 수 있습니다</span><span lang-en>Nobody can control your PC without your permission · You can stop any time with [End]</span><span lang-ja>許可なく操作されることはありません · いつでも [終了] で停止できます</span><span lang-zh>未经允许无法操作 · 可随时通过 [结束] 停止</span><span lang-id>Tidak ada yang dapat mengontrol PC Anda tanpa izin · Anda bisa berhenti kapan saja dengan [Akhiri]</span><span lang-bn>আপনার অনুমতি ছাড়া কেউ আপনার PC নিয়ন্ত্রণ করতে পারে না · যেকোনো সময় [শেষ করুন] দিয়ে থামাতে পারেন</span><span lang-th>ไม่มีใครควบคุม PC ของคุณได้โดยไม่ได้รับอนุญาต · หยุดได้ทุกเมื่อด้วย [สิ้นสุด]</span></span></p>
+    <p class="gh-scam"><span lang-ko>모르는 사람이 전화로 번호를 알려 달라고 하면 절대 알려 주지 마세요.</span><span lang-en>If a stranger calls and asks for the code, never give it.</span><span lang-ja>見知らぬ人から電話で番号を尋ねられても、絶対に教えないでください。</span><span lang-zh>如果有陌生人通过电话索要号码，切勿告知。</span><span lang-id>Jika orang asing menelepon dan meminta kodenya, jangan pernah berikan.</span><span lang-bn>অচেনা কেউ ফোন করে কোড চাইলে কখনোই দেবেন না।</span><span lang-th>หากคนแปลกหน้าโทรมาขอรหัส อย่าให้เด็ดขาด</span></p>
   </section>
 
   <section id="prep" hidden>
     <div class="gh-card">
-      <h1><span lang-ko>공유할 화면을 고를 때 '전체 화면'을 고르세요</span><span lang-en>When asked what to share, pick "Entire screen"</span><span lang-ja>共有する画面を選択する際は「画面全体」を選択してください</span><span lang-zh>选择要共享的屏幕时，请选择“整个屏幕”</span></h1>
+      <h1><span lang-ko>공유할 화면을 고를 때 '전체 화면'을 고르세요</span><span lang-en>When asked what to share, pick "Entire screen"</span><span lang-ja>共有する画面を選択する際は「画面全体」を選択してください</span><span lang-zh>选择要共享的屏幕时，请选择“整个屏幕”</span><span lang-id>Saat ditanya apa yang dibagikan, pilih "Seluruh layar"</span><span lang-bn>কী শেয়ার করবেন জিজ্ঞাসা করলে "সম্পূর্ণ স্ক্রিন" বেছে নিন</span><span lang-th>เมื่อถูกถามว่าจะแชร์อะไร ให้เลือก "ทั้งหน้าจอ"</span></h1>
       <svg class="gh-pick" viewBox="0 0 320 150" role="img" aria-label="전체 화면 선택">
         <rect x="1" y="1" width="318" height="148" rx="12" class="pk-frame"/>
-        <rect x="16" y="14" width="84" height="22" rx="6" class="pk-tab"/><text x="58" y="29" class="pk-t"><tspan lang-ko>탭</tspan><tspan lang-en>Tab</tspan><tspan lang-ja>タブ</tspan><tspan lang-zh>标签页</tspan></text>
-        <rect x="118" y="14" width="84" height="22" rx="6" class="pk-tab"/><text x="160" y="29" class="pk-t"><tspan lang-ko>창</tspan><tspan lang-en>Window</tspan><tspan lang-ja>ウィンドウ</tspan><tspan lang-zh>窗口</tspan></text>
-        <rect x="220" y="14" width="84" height="22" rx="6" class="pk-on"/><text x="262" y="29" class="pk-t on"><tspan lang-ko>전체 화면</tspan><tspan lang-en>Screen</tspan><tspan lang-ja>画面全体</tspan><tspan lang-zh>整个屏幕</tspan></text>
+        <rect x="16" y="14" width="84" height="22" rx="6" class="pk-tab"/><text x="58" y="29" class="pk-t"><tspan lang-ko>탭</tspan><tspan lang-en>Tab</tspan><tspan lang-ja>タブ</tspan><tspan lang-zh>标签页</tspan><tspan lang-id>Tab</tspan><tspan lang-bn>ট্যাব</tspan><tspan lang-th>แท็บ</tspan></text>
+        <rect x="118" y="14" width="84" height="22" rx="6" class="pk-tab"/><text x="160" y="29" class="pk-t"><tspan lang-ko>창</tspan><tspan lang-en>Window</tspan><tspan lang-ja>ウィンドウ</tspan><tspan lang-zh>窗口</tspan><tspan lang-id>Jendela</tspan><tspan lang-bn>উইন্ডো</tspan><tspan lang-th>หน้าต่าง</tspan></text>
+        <rect x="220" y="14" width="84" height="22" rx="6" class="pk-on"/><text x="262" y="29" class="pk-t on"><tspan lang-ko>전체 화면</tspan><tspan lang-en>Entire screen</tspan><tspan lang-ja>画面全体</tspan><tspan lang-zh>整个屏幕</tspan><tspan lang-id>Seluruh layar</tspan><tspan lang-bn>সম্পূর্ণ স্ক্রিন</tspan><tspan lang-th>ทั้งหน้าจอ</tspan></text>
         <rect x="200" y="48" width="104" height="66" rx="8" class="pk-sel"/>
         <rect x="212" y="58" width="80" height="46" rx="4" class="pk-scr"/>
         <rect x="16" y="48" width="170" height="66" rx="8" class="pk-dim"/>
-        <rect x="236" y="122" width="68" height="18" rx="6" class="pk-go"/><text x="270" y="135" class="pk-t on"><tspan lang-ko>공유</tspan><tspan lang-en>Share</tspan><tspan lang-ja>共有</tspan><tspan lang-zh>分享</tspan></text>
+        <rect x="236" y="122" width="68" height="18" rx="6" class="pk-go"/><text x="270" y="135" class="pk-t on"><tspan lang-ko>공유</tspan><tspan lang-en>Share</tspan><tspan lang-ja>共有</tspan><tspan lang-zh>分享</tspan><tspan lang-id>Bagikan</tspan><tspan lang-bn>শেয়ার</tspan><tspan lang-th>แชร์</tspan></text>
       </svg>
-      <p class="gh-small"><span lang-ko>탭이나 창 하나만 고르면 그 탭(창)만 보입니다. 화면이 여러 개면 도우미에게 보여 줄 화면을 고르세요.</span><span lang-en>If you pick a tab or a window, only that tab (window) is shown. With several screens, pick the one to show.</span><span lang-ja>タブまたはウィンドウを 1 つだけ選択した場合、そのタブ (ウィンドウ) のみ表示されます。画面が複数ある場合は、サポートする人に見せる画面を選択してください。</span><span lang-zh>如果仅选择一个标签页或窗口，则只会显示该标签页 (窗口)。如果有多块屏幕，请选择要向协助者展示的屏幕。</span></p>
-      <p id="macLine" class="gh-small gh-mac" hidden><span lang-ko>Mac: 처음 한 번은 시스템 설정 → 개인정보 보호 및 보안 → 화면 기록에서 브라우저를 허용해야 합니다.</span><span lang-en>Mac: the first time, allow your browser in System Settings → Privacy &amp; Security → Screen Recording.</span><span lang-ja>Mac: 初回のみ「システム設定 → プライバシーとセキュリティ → 画面収録」でブラウザーを許可する必要があります。</span><span lang-zh>Mac：首次使用时，需要在“系统设置 → 隐私与安全性 → 屏幕录制”中允许浏览器。</span></p>
-      <p class="gh-small"><span lang-ko>도우미는 화면을 보기만 합니다. 마우스·키보드·클립보드·파일은 전달되지 않습니다.</span><span lang-en>The helper only sees the screen. No mouse, keys, clipboard or files go through.</span><span lang-ja>サポートする人は画面の表示のみ行えます。マウス・キーボード・クリップボード・ファイルは送信されません。</span><span lang-zh>协助者仅能查看屏幕。鼠标、键盘、剪贴板和文件均不会被传送。</span></p>
+      <p class="gh-small"><span lang-ko>탭이나 창 하나만 고르면 그 탭(창)만 보입니다. 화면이 여러 개면 도우미에게 보여 줄 화면을 고르세요.</span><span lang-en>If you pick a tab or a window, only that tab (window) is shown. With several screens, pick the one to show.</span><span lang-ja>タブまたはウィンドウを 1 つだけ選択した場合、そのタブ (ウィンドウ) のみ表示されます。画面が複数ある場合は、サポートする人に見せる画面を選択してください。</span><span lang-zh>如果仅选择一个标签页或窗口，则只会显示该标签页 (窗口)。如果有多块屏幕，请选择要向协助者展示的屏幕。</span><span lang-id>Jika memilih tab atau jendela, hanya tab (jendela) itu yang tampil. Dengan beberapa layar, pilih yang akan ditampilkan.</span><span lang-bn>ট্যাব বা উইন্ডো বাছলে শুধু সেই ট্যাব (উইন্ডো) দেখা যাবে। একাধিক স্ক্রিন থাকলে কোনটি দেখাবেন বেছে নিন।</span><span lang-th>หากเลือกแท็บหรือหน้าต่าง จะแสดงเฉพาะแท็บ (หน้าต่าง) นั้น หากมีหลายหน้าจอ ให้เลือกหน้าจอที่จะแสดง</span></p>
+      <p id="macLine" class="gh-small gh-mac" hidden><span lang-ko>Mac: 처음 한 번은 시스템 설정 → 개인정보 보호 및 보안 → 화면 기록에서 브라우저를 허용해야 합니다.</span><span lang-en>Mac: the first time, allow your browser in System Settings → Privacy &amp; Security → Screen Recording.</span><span lang-ja>Mac: 初回のみ「システム設定 → プライバシーとセキュリティ → 画面収録」でブラウザーを許可する必要があります。</span><span lang-zh>Mac：首次使用时，需要在“系统设置 → 隐私与安全性 → 屏幕录制”中允许浏览器。</span><span lang-id>Mac: pertama kali, izinkan browser Anda di Pengaturan Sistem → Privasi &amp; Keamanan → Perekaman Layar.</span><span lang-bn>Mac: প্রথমবার System Settings → Privacy &amp; Security → Screen Recording-এ ব্রাউজারকে অনুমতি দিন।</span><span lang-th>Mac: ครั้งแรกให้อนุญาตเบราว์เซอร์ใน การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย → การบันทึกหน้าจอ</span></p>
+      <p class="gh-small"><span lang-ko>도우미는 화면을 보기만 합니다. 마우스·키보드·클립보드·파일은 전달되지 않습니다.</span><span lang-en>The helper only sees the screen. No mouse, keys, clipboard or files go through.</span><span lang-ja>サポートする人は画面の表示のみ行えます。マウス・キーボード・クリップボード・ファイルは送信されません。</span><span lang-zh>协助者仅能查看屏幕。鼠标、键盘、剪贴板和文件均不会被传送。</span><span lang-id>Penolong hanya melihat layar. Mouse, keyboard, papan klip, dan file tidak diteruskan.</span><span lang-bn>সাহায্যকারী শুধু স্ক্রিন দেখেন। মাউস, কী, ক্লিপবোর্ড বা ফাইল কিছুই যায় না।</span><span lang-th>ผู้ช่วยเหลือดูหน้าจอได้อย่างเดียว เมาส์ แป้นพิมพ์ คลิปบอร์ด และไฟล์จะไม่ถูกส่งต่อ</span></p>
       <div class="gh-row">
-        <button id="btnStart" class="gh-btn" type="button"><span lang-ko>화면 공유 시작</span><span lang-en>Start sharing</span><span lang-ja>画面共有を開始</span><span lang-zh>开始屏幕共享</span></button>
-        <button id="btnPrepBack" class="gh-btn sec" type="button"><span lang-ko>취소</span><span lang-en>Cancel</span><span lang-ja>キャンセル</span><span lang-zh>取消</span></button>
+        <button id="btnStart" class="gh-btn" type="button"><span lang-ko>화면 공유 시작</span><span lang-en>Start sharing</span><span lang-ja>画面共有を開始</span><span lang-zh>开始屏幕共享</span><span lang-id>Mulai berbagi layar</span><span lang-bn>স্ক্রিন শেয়ার শুরু করুন</span><span lang-th>เริ่มแชร์หน้าจอ</span></button>
+        <button id="btnPrepBack" class="gh-btn sec" type="button"><span lang-ko>취소</span><span lang-en>Cancel</span><span lang-ja>キャンセル</span><span lang-zh>取消</span><span lang-id>Batal</span><span lang-bn>বাতিল</span><span lang-th>ยกเลิก</span></button>
       </div>
       <div id="prepMsg" class="gh-msg" role="status"></div>
     </div>
@@ -136,34 +136,34 @@
   <section id="share" hidden>
     <div class="gh-card">
       <div id="myCodeBox" hidden>
-        <div class="gh-code-label"><span lang-ko>이 번호를 도우미에게 불러 주세요</span><span lang-en>Read this code to your helper</span><span lang-ja>この番号をサポートする人に伝えてください</span><span lang-zh>请将此号码告知协助者</span></div>
+        <div class="gh-code-label"><span lang-ko>이 번호를 도우미에게 불러 주세요</span><span lang-en>Read this code to your helper</span><span lang-ja>この番号をサポートする人に伝えてください</span><span lang-zh>请将此号码告知协助者</span><span lang-id>Bacakan kode ini kepada penolong</span><span lang-bn>এই কোডটি সাহায্যকারীকে পড়ে শোনান</span><span lang-th>อ่านรหัสนี้ให้ผู้ช่วยเหลือฟัง</span></div>
         <div id="myCode" class="gh-code"></div>
         <div id="myLeft" class="gh-left"></div>
       </div>
       <p id="shareState" class="gh-state"></p>
       <div id="askBox" class="gh-ask" hidden role="alertdialog" aria-labelledby="askText">
         <p id="askText" class="gh-ask-t"></p>
-        <p class="gh-note"><span><span lang-ko>모르는 사람이 전화·문자·광고로 이 화면을 열라고 했다면 거절하세요. 은행·수사기관·택배 회사는 원격 지원을 요구하지 않습니다.</span><span lang-en>If someone you don't know asked you to open this page by phone, text or an ad, decline. Banks, police and delivery companies never ask for remote support.</span><span lang-ja>知らない人に電話・メッセージ・広告でこの画面を開くよう求められたなら、拒否してください。銀行・捜査機関・宅配会社がリモートサポートを求めることはありません。</span><span lang-zh>如果有陌生人通过电话、短信或广告让你打开此页面，请拒绝。银行、执法机关和快递公司不会要求远程协助。</span></span></p>
-        <p class="gh-ask-s"><span lang-ko>내가 번호를 알려 준 사람일 때만 허락하세요. 허락하면 화면만 보여 주고, 조작은 할 수 없습니다.</span><span lang-en>Allow only if you gave this code to this person. Allowing shows your screen only; they can't control it.</span><span lang-ja>ご自身が番号を伝えた相手の場合のみ許可してください。許可すると画面だけが表示され、操作はできません。</span><span lang-zh>仅当你把号码告诉了此人时才允许。允许后只显示屏幕，对方无法操作。</span></p>
+        <p class="gh-note"><span><span lang-ko>모르는 사람이 전화·문자·광고로 이 화면을 열라고 했다면 거절하세요. 은행·수사기관·택배 회사는 원격 지원을 요구하지 않습니다.</span><span lang-en>If someone you don't know asked you to open this page by phone, text or an ad, decline. Banks, police and delivery companies never ask for remote support.</span><span lang-ja>知らない人に電話・メッセージ・広告でこの画面を開くよう求められたなら、拒否してください。銀行・捜査機関・宅配会社がリモートサポートを求めることはありません。</span><span lang-zh>如果有陌生人通过电话、短信或广告让你打开此页面，请拒绝。银行、执法机关和快递公司不会要求远程协助。</span><span lang-id>Jika orang yang tidak Anda kenal meminta Anda membuka halaman ini lewat telepon, SMS, atau iklan, tolak. Bank, polisi, dan perusahaan kurir tidak pernah meminta dukungan jarak jauh.</span><span lang-bn>অচেনা কেউ ফোন, মেসেজ বা বিজ্ঞাপনে এই পেজ খুলতে বললে প্রত্যাখ্যান করুন। ব্যাংক, পুলিশ ও কুরিয়ার কোম্পানি কখনো রিমোট সাপোর্ট চায় না।</span><span lang-th>หากคนที่คุณไม่รู้จักขอให้เปิดหน้านี้ทางโทรศัพท์ ข้อความ หรือโฆษณา ให้ปฏิเสธ ธนาคาร ตำรวจ และบริษัทขนส่งไม่เคยขอความช่วยเหลือระยะไกล</span></span></p>
+        <p class="gh-ask-s"><span lang-ko>내가 번호를 알려 준 사람일 때만 허락하세요. 허락하면 화면만 보여 주고, 조작은 할 수 없습니다.</span><span lang-en>Allow only if you gave this code to this person. Allowing shows your screen only; they can't control it.</span><span lang-ja>ご自身が番号を伝えた相手の場合のみ許可してください。許可すると画面だけが表示され、操作はできません。</span><span lang-zh>仅当你把号码告诉了此人时才允许。允许后只显示屏幕，对方无法操作。</span><span lang-id>Izinkan hanya jika Anda memberikan kode ini kepada orang ini. Mengizinkan hanya menampilkan layar; mereka tidak dapat mengontrolnya.</span><span lang-bn>শুধু তখনই অনুমতি দিন যদি এই কোডটি আপনি তাঁকেই দিয়ে থাকেন। অনুমতি দিলে শুধু স্ক্রিন দেখানো হয়; তিনি নিয়ন্ত্রণ করতে পারবেন না।</span><span lang-th>อนุญาตเฉพาะเมื่อคุณให้รหัสนี้กับคนนี้เอง การอนุญาตจะแสดงหน้าจออย่างเดียว เขาควบคุมไม่ได้</span></p>
         <div class="gh-ask-b">
-          <button id="btnAskNo" class="gh-btn sec" type="button"><span lang-ko>거절</span><span lang-en>Deny</span><span lang-ja>拒否</span><span lang-zh>拒绝</span></button>
-          <button id="btnAskYes" class="gh-btn" type="button"><span lang-ko>허락</span><span lang-en>Allow</span><span lang-ja>許可</span><span lang-zh>允许</span></button>
+          <button id="btnAskNo" class="gh-btn sec" type="button"><span lang-ko>거절</span><span lang-en>Deny</span><span lang-ja>拒否</span><span lang-zh>拒绝</span><span lang-id>Tolak</span><span lang-bn>প্রত্যাখ্যান</span><span lang-th>ปฏิเสธ</span></button>
+          <button id="btnAskYes" class="gh-btn" type="button"><span lang-ko>허락</span><span lang-en>Allow</span><span lang-ja>許可</span><span lang-zh>允许</span><span lang-id>Izinkan</span><span lang-bn>অনুমতি দিন</span><span lang-th>อนุญาต</span></button>
         </div>
       </div>
       <div id="surfaceNote" class="gh-note" hidden>
-        <span><span lang-ko>지금은 탭(창)만 공유 중입니다 · 바탕화면 전체를 보여 주려면 다시 공유해 '전체 화면'을 고르세요</span><span lang-en>Only a tab (window) is shared now · To show the whole desktop, share again and pick "Entire screen"</span><span lang-ja>現在はタブ (ウィンドウ) のみ共有中です · デスクトップ全体を表示するには、再度共有して「画面全体」を選択してください</span><span lang-zh>当前仅共享了标签页 (窗口) · 若要展示整个桌面，请重新共享并选择“整个屏幕”</span></span>
-        <button id="btnReshare" class="gh-btn sec" type="button"><span lang-ko>다시 공유</span><span lang-en>Share again</span><span lang-ja>再度共有</span><span lang-zh>重新共享</span></button>
+        <span><span lang-ko>지금은 탭(창)만 공유 중입니다 · 바탕화면 전체를 보여 주려면 다시 공유해 '전체 화면'을 고르세요</span><span lang-en>Only a tab (window) is shared now · To show the whole desktop, share again and pick "Entire screen"</span><span lang-ja>現在はタブ (ウィンドウ) のみ共有中です · デスクトップ全体を表示するには、再度共有して「画面全体」を選択してください</span><span lang-zh>当前仅共享了标签页 (窗口) · 若要展示整个桌面，请重新共享并选择“整个屏幕”</span><span lang-id>Sekarang hanya tab (jendela) yang dibagikan · Untuk menampilkan seluruh desktop, bagikan lagi dan pilih "Seluruh layar"</span><span lang-bn>এখন শুধু একটি ট্যাব (উইন্ডো) শেয়ার হচ্ছে · পুরো ডেস্কটপ দেখাতে আবার শেয়ার করে "সম্পূর্ণ স্ক্রিন" বেছে নিন</span><span lang-th>ขณะนี้แชร์เฉพาะแท็บ (หน้าต่าง) · หากต้องการแสดงทั้งเดสก์ท็อป ให้แชร์อีกครั้งแล้วเลือก "ทั้งหน้าจอ"</span></span>
+        <button id="btnReshare" class="gh-btn sec" type="button"><span lang-ko>다시 공유</span><span lang-en>Share again</span><span lang-ja>再度共有</span><span lang-zh>重新共享</span><span lang-id>Bagikan lagi</span><span lang-bn>আবার শেয়ার</span><span lang-th>แชร์อีกครั้ง</span></button>
       </div>
       <div class="gh-preview" id="preview">
         <video id="local" muted playsinline autoplay></video>
         <div id="pointLayer" class="gh-points" aria-hidden="true"></div>
       </div>
-      <p class="gh-small"><span lang-ko>도우미가 가리키는 곳은 위 미리 보기에만 표시됩니다(실제 바탕화면에는 그려지지 않습니다).</span><span lang-en>Where the helper points shows on the preview above only (it isn't drawn on your actual desktop).</span><span lang-ja>サポートする人が指し示した場所は上のプレビューにのみ表示されます (実際のデスクトップ上には描画されません)。</span><span lang-zh>协助者指示的位置仅显示在上方的预览中 (不会在实际桌面上绘制)。</span></p>
+      <p class="gh-small"><span lang-ko>도우미가 가리키는 곳은 위 미리 보기에만 표시됩니다(실제 바탕화면에는 그려지지 않습니다).</span><span lang-en>Where the helper points shows on the preview above only (it isn't drawn on your actual desktop).</span><span lang-ja>サポートする人が指し示した場所は上のプレビューにのみ表示されます (実際のデスクトップ上には描画されません)。</span><span lang-zh>协助者指示的位置仅显示在上方的预览中 (不会在实际桌面上绘制)。</span><span lang-id>Tempat yang ditunjuk penolong hanya tampil di pratinjau di atas (tidak digambar di desktop Anda yang sebenarnya).</span><span lang-bn>সাহায্যকারী যেখানে নির্দেশ করেন তা শুধু ওপরের প্রিভিউতে দেখা যায় (আপনার আসল ডেস্কটপে আঁকা হয় না)।</span><span lang-th>จุดที่ผู้ช่วยเหลือชี้จะแสดงเฉพาะบนตัวอย่างด้านบน (ไม่ได้วาดบนเดสก์ท็อปจริงของคุณ)</span></p>
       <div id="chatCard" class="gh-chat" hidden>
-        <p class="gh-chat-t"><span lang-ko>도우미와 채팅</span><span lang-en>Chat with your helper</span><span lang-ja>サポートする人とチャット</span><span lang-zh>与协助者聊天</span></p>
+        <p class="gh-chat-t"><span lang-ko>도우미와 채팅</span><span lang-en>Chat with your helper</span><span lang-ja>サポートする人とチャット</span><span lang-zh>与协助者聊天</span><span lang-id>Chat dengan penolong</span><span lang-bn>সাহায্যকারীর সঙ্গে চ্যাট</span><span lang-th>แชทกับผู้ช่วยเหลือ</span></p>
         <div id="chatHost" class="gh-chat-host"></div>
       </div>
-      <div class="gh-row"><button id="btnEnd2" class="gh-btn red" type="button"><span lang-ko>끝내기</span><span lang-en>End</span><span lang-ja>終了</span><span lang-zh>结束</span></button></div>
+      <div class="gh-row"><button id="btnEnd2" class="gh-btn red" type="button"><span lang-ko>끝내기</span><span lang-en>End</span><span lang-ja>終了</span><span lang-zh>结束</span><span lang-id>Akhiri</span><span lang-bn>শেষ করুন</span><span lang-th>สิ้นสุด</span></button></div>
     </div>
   </section>
 
@@ -171,23 +171,23 @@
     <div class="gh-card">
       <h1 id="overTitle"></h1>
       <p id="overMsg"></p>
-      <div class="gh-row"><a class="gh-btn" href="gethelp" id="btnAgain"><span lang-ko>처음으로</span><span lang-en>Start over</span><span lang-ja>最初に戻る</span><span lang-zh>重新开始</span></a></div>
+      <div class="gh-row"><a class="gh-btn" href="gethelp" id="btnAgain"><span lang-ko>처음으로</span><span lang-en>Start over</span><span lang-ja>最初に戻る</span><span lang-zh>重新开始</span><span lang-id>Mulai lagi</span><span lang-bn>আবার শুরু</span><span lang-th>เริ่มใหม่</span></a></div>
     </div>
   </section>
 </main>
 
 <div id="liveBar" class="gh-live" hidden role="status">
   <span class="gh-dot" aria-hidden="true"></span>
-  <span id="liveText"><span lang-ko>화면 공유 중</span><span lang-en>Sharing your screen</span><span lang-ja>画面共有中</span><span lang-zh>屏幕共享中</span></span>
-  <button id="btnEnd" class="gh-btn red sm" type="button"><span lang-ko>끝내기</span><span lang-en>End</span><span lang-ja>終了</span><span lang-zh>结束</span></button>
+  <span id="liveText"><span lang-ko>화면 공유 중</span><span lang-en>Sharing your screen</span><span lang-ja>画面共有中</span><span lang-zh>屏幕共享中</span><span lang-id>Membagikan layar Anda</span><span lang-bn>আপনার স্ক্রিন শেয়ার হচ্ছে</span><span lang-th>กำลังแชร์หน้าจอของคุณ</span></span>
+  <button id="btnEnd" class="gh-btn red sm" type="button"><span lang-ko>끝내기</span><span lang-en>End</span><span lang-ja>終了</span><span lang-zh>结束</span><span lang-id>Akhiri</span><span lang-bn>শেষ করুন</span><span lang-th>สิ้นสุด</span></button>
 </div>
 
-<div id="dlArrow" class="gh-dl-arrow" hidden role="status"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg><span><span lang-ko>브라우저 오른쪽 위 다운로드 표시를 눌러 실행하세요</span><span lang-en>Click the download icon at the top right of your browser to run it</span><span lang-ja>ブラウザーの右上にあるダウンロードアイコンをクリックして実行してください</span><span lang-zh>点击浏览器右上方的下载图标以运行</span></span></div>
+<div id="dlArrow" class="gh-dl-arrow" hidden role="status"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg><span><span lang-ko>브라우저 오른쪽 위 다운로드 표시를 눌러 실행하세요</span><span lang-en>Click the download icon at the top right of your browser to run it</span><span lang-ja>ブラウザーの右上にあるダウンロードアイコンをクリックして実行してください</span><span lang-zh>点击浏览器右上方的下载图标以运行</span><span lang-id>Klik ikon unduhan di kanan atas browser untuk menjalankannya</span><span lang-bn>চালাতে ব্রাউজারের ওপরে ডানদিকের ডাউনলোড আইকনে ক্লিক করুন</span><span lang-th>คลิกไอคอนดาวน์โหลดที่มุมขวาบนของเบราว์เซอร์เพื่อเรียกใช้</span></span></div>
 
 <div id="toast" class="gh-toast" hidden></div>
 
 <script src="ink.min.js?v=9dfa9a774c"></script>
-<script src="chat.min.js?v=f222193a93"></script>
-<script src="gethelp.min.js?v=92fde02b22"></script>
+<script src="chat.min.js?v=f71b52491e"></script>
+<script src="gethelp.min.js?v=f70d1892fb"></script>
 </body>
 </html>

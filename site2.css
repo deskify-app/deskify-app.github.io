@@ -152,7 +152,7 @@ h1, h2, h3, p { margin: 0; }
   border-radius: 999px;
   padding: 5px 24px 5px 11px;
   cursor: pointer;
-  max-width: 8.5em;
+  max-width: 11em;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 9px center;
